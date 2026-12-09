@@ -10,6 +10,7 @@ cd $dotfiles_dir; or exit 1
 # ~/stripe/dotfiles/apply.fish uses them too, through autoloading.
 source fish/functions/dotfiles-symlink.fish
 source fish/functions/dotfiles-prune-links.fish
+source fish/functions/dotfiles-brew-install.fish
 
 function symlink -a src destination
     dotfiles-symlink "$dotfiles_dir/$src" "$destination"
@@ -44,4 +45,4 @@ for f in hammerspoon/*
 end
 
 # Homebrew packages
-xargs brew install < brew.txt
+dotfiles-brew-install brew.txt
