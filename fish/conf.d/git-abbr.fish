@@ -43,3 +43,5 @@ abbr --add gmp "git checkout master; and git pull"
 
 # Bazel
 abbr --add bt "bazel test --test_output=streamed"
+
+abbr --add sort-count "sort | uniq -c | sort -nr"
