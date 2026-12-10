@@ -1,6 +1,11 @@
-function dotfiles-symlink -a src dest -d "Symlink dest -> src for an apply.fish, asking before replacing anything"
+function dotfiles-symlink -d "Symlink dest -> src for an apply.fish, asking before replacing anything"
+    # --overridden-by DIR: leave a working link into DIR alone (that repo's file wins).
+    # --overrides DIR: replace a link into DIR without asking (this repo's file wins).
+    argparse 'overridden-by=' 'overrides=' -- $argv; or return 1
+    set -f src $argv[1]
+    set -f dest $argv[2]
     if test -z "$src"; or test -z "$dest"
-        echo "usage: dotfiles-symlink <absolute src> <dest>" >&2
+        echo "usage: dotfiles-symlink [--overridden-by DIR] [--overrides DIR] <absolute src> <dest>" >&2
         return 1
     end
 
@@ -16,6 +21,15 @@ function dotfiles-symlink -a src dest -d "Symlink dest -> src for an apply.fish,
         end
         if not test -e "$dest"
             set_color yellow; echo "Replacing broken symlink to \"$existing\""; set_color normal
+            rm "$dest"; and ln -s "$src" "$dest"
+            return
+        end
+        if set -q _flag_overridden_by; and string match -q -- "$_flag_overridden_by/*" "$existing"
+            set_color cyan; echo "Skipping, $_flag_overridden_by overrides it with \"$existing\""; set_color normal
+            return 0
+        end
+        if set -q _flag_overrides; and string match -q -- "$_flag_overrides/*" "$existing"
+            set_color cyan; echo "Overriding \"$existing\" from $_flag_overrides"; set_color normal
             rm "$dest"; and ln -s "$src" "$dest"
             return
         end

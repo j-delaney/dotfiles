@@ -12,8 +12,13 @@ source fish/functions/dotfiles-symlink.fish
 source fish/functions/dotfiles-prune-links.fish
 source fish/functions/dotfiles-brew-install.fish
 
-function symlink -a src destination
-    dotfiles-symlink "$dotfiles_dir/$src" "$destination"
+# DOTFILES_OVERRIDE names a repo whose same-named files win over this one's (set by
+# ~/stripe/dotfiles/apply.fish when it runs this). Links into it are left alone.
+set -l override_args
+set -q DOTFILES_OVERRIDE; and set override_args --overridden-by (realpath $DOTFILES_OVERRIDE)
+
+function symlink -a src destination -V override_args
+    dotfiles-symlink $override_args "$dotfiles_dir/$src" "$destination"
 end
 
 # Links to files since deleted or renamed in this repo
