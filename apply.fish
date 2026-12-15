@@ -43,6 +43,10 @@ symlink git/config.user "$HOME/.config/git/config.user"
 set_color --bold; echo "# Karabiner"; set_color normal
 symlink karabiner "$HOME/.config/karabiner"
 
+# AeroSpace: https://nikitabobko.github.io/AeroSpace/guide#config-location
+set_color --bold; echo "# AeroSpace"; set_color normal
+symlink aerospace/aerospace.toml "$HOME/.config/aerospace/aerospace.toml"
+
 # Hammerspoon
 set_color --bold; echo "# Hammerspoon"; set_color normal
 for f in hammerspoon/*
