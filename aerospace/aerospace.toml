@@ -8,7 +8,13 @@ config-version = 2
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = [
-  'exec-and-forget borders active_color=0xffff8500 inactive_color=0xff494d64 width=6.0'
+  'exec-and-forget borders active_color=0xffff8500 inactive_color=0xff494d64 width=6.0',
+  # Workspaces 2-5 start as accordion; the rest use default-root-container-layout.
+  # Only a default: these are persistent workspaces, so their root container lasts.
+  'layout --workspace 2 --root accordion',
+  'layout --workspace 3 --root accordion',
+  'layout --workspace 4 --root accordion',
+  'layout --workspace 5 --root accordion',
 ]
 
 # Start AeroSpace at login
