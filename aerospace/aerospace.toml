@@ -223,7 +223,7 @@ on-mode-changed = []
     alt-shift-i = ['join-with right', 'mode main']
 
 
-# [workspace-to-monitor-force-assignment]
+[workspace-to-monitor-force-assignment]
     4 = ['secondary', 'main']
     5 = ['secondary', 'main']
 
