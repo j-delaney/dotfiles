@@ -224,9 +224,8 @@ on-mode-changed = []
 
 
 # [workspace-to-monitor-force-assignment]
-    # 2 = ['main', 'secondary']
-    # 4 = ['secondary', 'main']
-    # 5 = ['secondary', 'main']
+    4 = ['secondary', 'main']
+    5 = ['secondary', 'main']
 
 ################################
 # Window -> Workspace mappings #
