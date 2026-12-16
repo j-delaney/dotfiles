@@ -296,6 +296,10 @@ on-mode-changed = []
     run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
+    if.app-id = 'dev.herdr.app'
+    run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
     if.app-id = 'com.tinyspeck.slackmacgap'
     run = 'move-node-to-workspace 5'
 
